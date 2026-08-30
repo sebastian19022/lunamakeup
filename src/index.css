@@ -1,0 +1,266 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   LUNA — Make-up Artist · Design Tokens
+   ============================================================ */
+@layer base {
+  :root {
+    /* Marca — hex exactos, no aproximar */
+    --color-primary: #d9a8a3;
+    --color-primary-light: #ecd2ce;
+    --color-primary-dark: #b9827c;
+    --color-secondary: #c4786a;
+    --color-secondary-dark: #9c5b4f;
+    --color-secondary-light: #dc9c8f;
+    --color-ink: #121011;
+    --color-ink-soft: #211c1e;
+    --color-ink-muted: #5a4f50;
+    --color-cream: #fbf8f7;
+    --color-cream-tint: #f6ebe9;
+
+    /* Tipografía */
+    --font-display: 'Bodoni Moda', 'Times New Roman', serif;
+    --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+
+    /* Radio de esquina — forma propia del sistema (nunca rounded-2xl genérico) */
+    --radius-signature: 40px 8px 40px 8px;
+    --radius-signature-sm: 20px 6px 20px 6px;
+    --radius-signature-inv: 8px 40px 8px 40px;
+
+    /* Sombras cálidas (nunca gris neutro) */
+    --shadow-soft: 0 24px 64px -28px rgba(18, 16, 17, 0.28);
+    --shadow-glow-primary: 0 30px 80px -32px rgba(196, 120, 106, 0.45);
+    --shadow-deep: 0 40px 100px -32px rgba(18, 16, 17, 0.6);
+
+    /* Easing — nada de ease/linear genérico de navegador */
+    --ease-out-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-luxe: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Duraciones mínimas (landing de lujo — nunca más rápido que esto) */
+    --dur-micro: 450ms;
+    --dur-state: 650ms;
+    --dur-reveal: 1000ms;
+    --dur-hero: 2000ms;
+
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ::selection {
+    background: var(--color-secondary);
+    color: var(--color-cream);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Foco de teclado visible en todos los interactivos */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2.5px solid var(--color-secondary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  /* Grano sutil reutilizable sobre fondos de color para que no se sientan planos */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .nav-link {
+    position: relative;
+    text-decoration: none;
+    padding-bottom: 3px;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--color-primary);
+    transition: right var(--dur-micro) var(--ease-out-luxe);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    right: 0;
+  }
+
+  /* Botón de agenda — sweep de color en vez de un cambio plano (Emil Kowalski) */
+  .book-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.05rem 2.15rem;
+    border-radius: var(--radius-signature-sm);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border: none;
+    white-space: nowrap;
+    overflow: hidden;
+    transition:
+      transform var(--dur-micro) var(--ease-out-luxe),
+      box-shadow var(--dur-micro) var(--ease-out-luxe);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .book-btn:active {
+    transform: scale(0.97);
+  }
+
+  .book-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--dur-micro) var(--ease-out-luxe);
+  }
+
+  .book-btn:hover::after,
+  .book-btn:focus-visible::after {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .book-btn[data-variant='dark'] {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .book-btn[data-variant='dark']::after {
+    background: var(--color-secondary-dark);
+  }
+
+  .book-btn[data-variant='primary'] {
+    background: var(--color-primary);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-glow-primary);
+  }
+  .book-btn[data-variant='primary']::after {
+    background: var(--color-secondary);
+  }
+
+  .book-btn[data-variant='outline'] {
+    background: transparent;
+    color: var(--color-cream);
+    border: 1.5px solid color-mix(in srgb, var(--color-cream) 45%, transparent);
+    box-shadow: none;
+  }
+  .book-btn[data-variant='outline']::after {
+    background: var(--color-cream);
+  }
+  .book-btn[data-variant='outline']:hover {
+    color: var(--color-ink);
+  }
+
+  /* Loop infinito de clientas (marquee) */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 1.25rem;
+    animation: marquee-loop 52s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .marquee-item {
+    transition:
+      transform var(--dur-micro) var(--ease-out-luxe),
+      box-shadow var(--dur-micro) var(--ease-out-luxe);
+  }
+
+  .marquee-item:hover {
+    transform: scale(1.045);
+    box-shadow: var(--shadow-deep);
+    z-index: 2;
+  }
+}
+
+@keyframes marquee-loop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
